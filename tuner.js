@@ -55,7 +55,7 @@ function autoCorrelate(buf, sampleRate) {
         rms += val * val;
     }
     rms = Math.sqrt(rms / SIZE);
-    if (rms < 0.01) return -1; // 音が小さすぎる場合
+    if (rms < 0.004) return -1; // 音が小さすぎる場合
 
     let r1 = 0, r2 = SIZE - 1, thres = 0.2;
     for (let i = 0; i < SIZE / 2; i++)
@@ -141,4 +141,5 @@ function updatePitch() {
         window.requestAnimationFrame = window.webkitRequestAnimationFrame;
     }
     window.requestAnimationFrame(updatePitch);
+
 }
