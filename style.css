@@ -1,0 +1,153 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: white;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.tuner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.header-img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+.tuner-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.tuner-body > :first-child {
+    align-self: flex-start;
+    margin-left: 25px;
+}
+
+.hz-control {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.arrow-btn {
+    background: none;
+    border: none;
+    color: #4CAF50;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.hz-display {
+    font-weight: bold;
+    width: 100px;
+    text-align: center;
+}
+
+.note-display img {
+    height: 320px;
+    object-fit: contain;
+    margin-bottom: 30px;
+}
+
+.meter-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 350px;
+    margin-bottom: 10px;
+}
+
+.meter-label {
+    font-size: 20px;
+    padding: 0 10px;
+}
+
+.meter-container {
+    position: relative;
+    flex-grow: 1;
+    height: 20px;
+    background-color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.meter-center-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #ffffff;
+    transform: translateX(-50%);
+}
+
+.meter-pointer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background-color: #4CAF50;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.1s ease-out, background-color 0.2s;
+}
+
+.cents-display {
+    font-size: 16px;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.start-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.start-btn:hover {
+    background-color: #45a049;
+}
+
+/* PC等の横画面デバイス向けのレイアウト調整 */
+@media (min-width: 768px) and (orientation: landscape) {
+    .tuner-container {
+        max-width: 800px;
+    }
+    .tuner-body {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        align-items: center;
+    }
+    .hz-control, .note-display, .meter-wrapper {
+        margin: 20px;
+    }
+    .note-display img {
+        height: 320px;
+    }
+}

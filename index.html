@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Tuner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="tuner-container">
+
+        <div class="tuner-body">
+            <div class="hz-control">
+                <button id="hz-down" class="arrow-btn">◀</button>
+                <div class="hz-display"><span id="base-hz">442</span>Hz</div>
+                <button id="hz-up" class="arrow-btn">▶</button>
+            </div>
+
+            <div class="note-display">
+                <img id="note-image" src="img/C.png" alt="Note">
+            </div>
+
+            <div class="meter-wrapper">
+                <span class="meter-label flat">♭</span>
+                <div class="meter-container">
+                    <div class="meter-center-line"></div>
+                    <div id="meter-pointer" class="meter-pointer"></div>
+                </div>
+                <span class="meter-label sharp">♯</span>
+            </div>
+            
+            <div class="cents-display"><span id="cents-value">0</span> cent</div>
+        </div>
+
+        <button id="start-btn" class="start-btn">マイクを有効にする</button>
+    </div>
+
+    <script src="tuner.js"></script>
+</body>
+</html>
